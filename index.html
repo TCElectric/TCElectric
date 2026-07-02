@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>TC Electric | Premium Electrical Services in Pollock, LA</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0F1016;
+            --bg-surface: #171923;
+            --accent-gold: #D4AF37;
+            --accent-hover: #F3E5AB;
+            --text-light: #F7FAFC;
+            --text-muted: #A0AEC0;
+            --border-color: rgba(212, 175, 55, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .logo-text {
+            font-family: 'Marcellus', serif;
+            letter-spacing: 1px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            background-color: rgba(15, 16, 22, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 2rem;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-img {
+            height: 45px;
+            width: auto;
+            border-radius: 4px;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            font-weight: bold;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-menu a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: 8rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+        }
+
+        .hero-content h1 span {
+            color: var(--accent-gold);
+        }
+
+        .hero-content p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-gold);
+            color: var(--bg-dark);
+            padding: 1rem 2.5rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        /* Section Global Settings */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Us Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .service-card {
+            background-color: var(--bg-surface);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 6px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-gold);
+        }
+
+        .service-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .service-info {
+            padding: 1.5rem;
+        }
+
+        .service-info h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .service-info p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .center-btn {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        /* Reviews Section */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background-color: var(--bg-surface);
+            padding: 2.5rem;
+            border-radius: 6px;
+            border-left: 3px solid var(--accent-gold);
+        }
+
+        .stars {
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .review-text {
+            color: var(--text-muted);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .review-author {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* FAQ Section */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background-color: var(--bg-surface);
+            margin-bottom: 1rem;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-question::after {
+            content: '+';
+            color: var(--accent-gold);
+            font-size: 1.5rem;
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem 1.5rem 1.5rem;
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #08090C;
+            border-top: 1px solid var(--border-color);
+            padding: 5rem 2rem 2rem 2rem;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-col h4 {
+            font-family: 'Marcellus', serif;
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+            padding-left: 5px;
+        }
+
+        .contact-list {
+            list-style: none;
+            color: var(--text-muted);
+        }
+
+        .contact-list li {
+            margin-bottom: 1rem;
+        }
+
+        .contact-list strong {
+            color: var(--text-light);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Layouts */
+        @media (max-width: 968px) {
+            .hero, .about-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .hero-content {
+                text-align: center;
+            }
+            .hero-image-wrapper {
+                max-width: 500px;
+                margin: 0 auto;
+            }
+            .hero-image {
+                height: 350px;
+            }
+            .nav-menu {
+                display: none; /* Accessible fallback menu logic would replace this in dynamic builds */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER / NAVIGATION Menu -->
+    <header>
+        <div class="nav-container">
+            <div class="logo-area">
+                <!-- If the Canva link is an image asset, update src. Using placeholder template safety logic if unresolved. -->
+                <img src="https://canva.link/79gl39uu4rvowan" alt="TC Electric Logo" class="logo-img" onerror="this.style.display='none'">
+                <span class="logo-text">TC Electric</span>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Trusted Electrical Services for <span>Safe, Reliable Power Solutions</span></h1>
+            <p>TC Electric provides professional electrical services across Meadow Ln., including wiring, panel upgrades, and installations. We focus on safety, precision, and dependable performance, ensuring every project delivers efficient power flow, long-term reliability, and complete customer satisfaction through skilled workmanship and careful execution.</p>
+            <a href="https://tcelectric.info/" class="btn">Explore Our Website</a>
+        </div>
+        <div class="hero-image-wrapper">
+            <!-- Using the Panel Upgrade as a striking modern hero asset cover -->
+            <img src="https://i.pinimg.com/originals/59/f8/9e/59f89ea5fcac6e14edd4d4a3cbeb4ff1.jpg" alt="Luxury Electrical Panel Setup" class="hero-image">
+        </div>
+    </section>
+
+    <!-- ABOUT US SECTION -->
+    <section id="about" class="about-grid">
+        <div class="about-text">
+            <h2>About TC Electric</h2>
+            <h3>Powering Reliable Spaces With Skilled Electrical Solutions</h3>
+            <p>TC Electric delivers dependable electrical services across Meadow Ln., handling installations, upgrades, and system improvements with precision. Our team focuses on safe connections, efficient layouts, and long-term performance for every project. From wiring setups to advanced panel enhancements, we manage each task with careful planning and accurate execution.</p>
+            <p>We support residential and small-scale projects, ensuring every component functions correctly and meets required standards. With consistent workmanship and attention to detail, we help maintain stable power flow, reduce risks, and improve overall system reliability for every property we serve.</p>
+            <a href="https://tcelectric.info/about-us/" class="btn" style="padding: 0.75rem 1.5rem; font-size: 0.8rem;">Learn More About Us</a>
+        </div>
+        <div>
+            <img src="https://i.pinimg.com/originals/f8/83/6e/f8836e7f5ee8d3de3912ae925c92af79.jpg" alt="Electrical Work Demonstration" style="width: 100%; border-radius: 4px; border: 1px solid var(--border-color);">
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services">
+        <div class="section-header">
+            <h2>Our Electrical Services</h2>
+            <p>Expert craftsmanship tailored to deliver flawless visual architectural functionality and premium asset security.</p>
+        </div>
+        <div class="services-grid">
+            <!-- Service 1 -->
+            <div class="service-card">
+                <img src="https://i.pinimg.com/originals/f8/83/6e/f8836e7f5ee8d3de3912ae925c92af79.jpg" alt="Electrical Wiring" class="service-img">
+                <div class="service-info">
+                    <h3>Electrical Wiring</h3>
+                    <p>Clean architectural layout configurations for new constructions and modern residential redesigns.</p>
+                </div>
+            </div>
+            <!-- Service 2 -->
+            <div class="service-card">
+                <img src="https://i.pinimg.com/originals/59/f8/9e/59f89ea5fcac6e14edd4d4a3cbeb4ff1.jpg" alt="Panel Upgrade" class="service-img">
+                <div class="service-info">
+                    <h3>Panel Upgrades</h3>
+                    <p>Transforming outdated panels into robust, secure grid centers suited for contemporary system loads.</p>
+                </div>
+            </div>
+            <!-- Service 3 -->
+            <div class="service-card">
+                <img src="https://yourelectricalexpert.com.au/wp-content/uploads/2023/04/ceiling-fans-servicing.jpg" alt="Ceiling Fan Services" class="service-img">
+                <div class="service-info">
+                    <h3>Ceiling Fan Services</h3>
+                    <p>Flawless fixture balancing and professional integrations designed for premium climate comfort.</p>
+                </div>
+            </div>
+            <!-- Service 4 -->
+            <div class="service-card">
+                <img src="https://avatars.mds.yandex.net/get-altay/19541413/2a0000019c530dbff154d5f1990562bbaf96/XXL_height" alt="Electrical Switches" class="service-img">
+                <div class="service-info">
+                    <h3>Electrical Switches</h3>
+                    <p>Premium, high-tactile custom wall controls and fluid smart dimming installation systems.</p>
+                </div>
+            </div>
+        </div>
+        <div class="center-btn">
+            <a href="https://tcelectric.info/services/" class="btn">Explore Services</a>
+        </div>
+    </section>
+
+    <!-- CUSTOMER REVIEWS SECTION -->
+    <section style="background-color: var(--bg-surface); max-width: 100%; width: 100%;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div class="section-header">
+                <h2>The Standard of Excellence</h2>
+                <p>Read client testaments highlighting our strict precision, reliable project arrival times, and meticulous design ethics.</p>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"TC Electric updated our old home panel seamlessly. Impeccable craftsmanship and clean execution. Highly recommended for premium service!"</p>
+                    <p class="review-author">— Marcus V., Pollock Resident</p>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"The safety-focused wiring setup they constructed for our layout modification was outstanding. They are prompt, communicative, and true experts."</p>
+                    <p class="review-author">— Helena R., Business Owner</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQs SECTION -->
+    <section id="faqs">
+        <div class="section-header">
+            <h2>Frequently Asked Questions</h2>
+            <p>Essential points regarding our specialized structural deployment procedures and system configurations.</p>
+        </div>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">Why should I upgrade my home's electrical panel?</div>
+                <div class="faq-answer">Older systems struggle to maintain the continuous draws required by contemporary smart setups. Upgrading mitigates systemic fire risk components while improving asset value equity.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">What areas do you service around Pollock?</div>
+                <div class="faq-answer">We happily manage layout wiring, maintenance infrastructure, and residential upgrades directly throughout Meadow Lane and surrounding premium developments across Pollock, Louisiana.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>TC Electric</h4>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Providing electrical wiring, panel upgrades, and installation services to ensure safe, reliable power solutions and efficient system performance for residential spaces across Meadow Ln. </p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Information</h4>
+                <ul class="contact-list">
+                    <li><strong>Address:</strong> 136 Meadow Lane Pollock, Louisiana 71467 USA</li>
+                    <li><strong>Phone:</strong> (318) 880-2406</li>
+                    <li><strong>Email:</strong> keemo58@msn.com</li>
+                    <li><strong>Working Hours:</strong> Mon - Fri | 8:00 AM - 5:00 PM</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 The Ranking Geeks. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
